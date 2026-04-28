@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 2 - Variabel & Tipe Data</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+        button { padding: 10px 20px; margin: 10px; background: green; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .output { background: #333; color: #0f0; padding: 10px; font-family: monospace; border-radius: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📘 Pertemuan 2: Variabel & Tipe Data</h1>
+        <h3>Materi:</h3>
+        <ul>
+            <li>var, let, const - deklarasi variabel</li>
+            <li>Tipe data: string, number, boolean, null, undefined</li>
+            <li>Operator typeof untuk cek tipe data</li>
+        </ul>
+
+        <div class="latihan" style="background:#e8f5e9; padding:15px; margin:15px 0; border-radius:5px;">
+            <h3>✅ Latihan 1: Membuat Variabel</h3>
+            <button onclick="tampilkanVariabel()">Tampilkan Variabel</button>
+            
+            <h3>✅ Latihan 2: Cek Tipe Data</h3>
+            <button onclick="cekTipeData()">Cek Tipe Data</button>
+
+            <div id="output" class="output"></div>
+        </div>
+
+        <div class="latihan" style="background:#fff3e0; padding:15px; margin:15px 0; border-radius:5px;">
+            <h3>📝 Tugas Mandiri</h3>
+            <p>Buat 3 variabel: nama (string), umur (number), apakahSiswa (boolean). Tampilkan dengan alert!</p>
+            <button onclick="tugas()">Jalankan Tugas</button>
+        </div>
+    </div>
+
+    <script>
+        function tampilkanVariabel() {
+            let kertas = 150000;
+            let tinta = 350000;
+            let stabilo = 75000;
+            let map = 50000; 
+
+            let totalBelanja = kertas + tinta + stabilo + map;
+
+            let diskon = 0;
+
+            if (totalBelanja > 500000) {
+                diskon = totalBelanja * 0.10;
+            }
+
+            let totaldiskon = totalBelanja - diskon;
+            let ppn = totaldiskon * 0.11;
+            let totalBayar = totaldiskon + ppn;
+            
+            let outputDiv = document.getElementById("output");
+            outputDiv.innerHTML = `
+                <strong>Hasil Variabel:</strong><br>
+                total belanja: ${totalBelanja} (${typeof totalBelanja})<br>
+                diskon: ${diskon} (${typeof diskon})<br>
+                total setelah diskon: ${totaldiskon} (${typeof totaldiskon})<br>
+                PPN: ${ppn} (${typeof ppn})<br>
+                total yang harus dibayar: ${totalBayar} (${typeof totalBayar})
+            `;
+        }
+
+        function cekTipeData() {
+            let a = "Halo";
+            let b = 123;
+            let c = true;
+            let d = null;
+            let e;
+            
+            let outputDiv = document.getElementById("output");
+            outputDiv.innerHTML = `
+                <strong>Cek Tipe Data:</strong><br>
+                "Halo" adalah tipe: ${typeof a}<br>
+                123 adalah tipe: ${typeof b}<br>
+                true adalah tipe: ${typeof c}<br>
+                null adalah tipe: ${typeof d}<br>
+                variabel tanpa nilai adalah tipe: ${typeof e}
+            `;
+        }
+
+        function tugas() {
+            let nama = prompt("Masukkan nama Anda:");
+            let umur = prompt("Masukkan umur Anda:");
+            let apakahSiswa = confirm("Apakah Anda seorang siswa? (OK=Ya, Cancel=Tidak)");
+            
+            alert(`Nama: ${nama}\nUmur: ${umur}\nSiswa: ${apakahSiswa ? "Ya" : "Tidak"}`);
+            console.log(`Tugas selesai - Nama: ${nama}, Umur: ${umur}, Siswa: ${apakahSiswa}`);
+        }
+    </script>
+</body>
+</html>
+
+        }
